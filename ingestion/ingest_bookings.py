@@ -74,7 +74,7 @@ def ingest_silver(day: date = None, init: bool = False):
         FROM daily d
         LEFT JOIN silver_flights f ON d.flight_id = f.flight_id
         LEFT JOIN silver_passengers p ON d.passenger_id = p.passenger_id
-    """).fetchone()
+    """).fetchall()[0]
     if any(orphans):
         print(f"[bookings {filename}] vol inconnu: {orphans[0]}, passager inconnu: {orphans[1]}, "
               f"aéroport != départ du vol: {orphans[2]}")
@@ -102,7 +102,7 @@ def ingest_gold():
     """)
     missing = con.execute("""
         SELECT (SELECT count(*) FROM silver_bookings) - (SELECT count(*) FROM fact_booking)
-    """).fetchone()[0]
+    """).fetchall()[0][0]
     if missing:
         print(f"[fact_booking] {missing} réservation(s) avec une devise absente de dim_currency")
 

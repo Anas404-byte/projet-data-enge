@@ -119,7 +119,7 @@ de `dim_flight`.
 | Source | Clé | Export | Évolution d'un jour à l'autre | Rôle |
 |---|---|---|---|---|
 | airports | `airport_id` | complet | quasi figé (1 modification et 1 ajout sur le mois) | dimension |
-| flights | `flight_id` | complet | 0 à 5 évènements par jour : ajouts, modifications d'horaire, d'avion ou de date, suppressions | dimension |
+| flights | `flight_id` | complet | ajouts quasi quotidiens (0 à 5 par jour jusqu'au 17/09, puis 9 à 32) ; sur le mois, 21 modifications (horaire, avion ou date) et 18 suppressions | dimension |
 | passengers_en / _fr | `passenger_id` / `id_passager` | complet | nouveaux passagers chaque jour, corrections et suppressions rares | dimension |
 | bookings | `booking_id` | **incrémental**, seulement les réservations du jour | une réservation ne change jamais | **fait** |
 
